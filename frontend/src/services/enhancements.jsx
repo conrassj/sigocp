@@ -1,3 +1,4 @@
+import { parseInvoiceText } from "../domain/invoice";
 import { saveBlob } from "./exports";
 import React, { useState, useRef, useEffect } from "react";
 import QRCode from "qrcode";
@@ -144,18 +145,5 @@ export async function readInvoice(file, onProgress) {
     await worker?.terminate();
     await task.destroy();
   }
-  const total = [
-    ...text.matchAll(
-      /(?:importe\s+total|total\s+a\s+pagar|total)\s*[:$]?\s*(?:ARS\s*)?\$?\s*([\d.,]+)/gi,
-    ),
-  ].at(-1)?.[1];
-  const monto = total
-    ? total.includes(",")
-      ? Number(total.replaceAll(".", "").replace(",", "."))
-      : Number(total)
-    : undefined;
-  const proveedor = text
-    .match(/(?:raz[oó]n social|proveedor)\s*:?\s*([^\n]{3,100})/i)?.[1]
-    ?.trim();
-  return { monto, proveedor, text };
+  return parseInvoiceText(text);
 }
