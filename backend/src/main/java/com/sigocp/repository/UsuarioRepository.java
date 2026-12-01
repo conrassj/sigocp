@@ -20,5 +20,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
      */
     Optional<Usuario> findFirstByEmail(String email);
 
+    List<Usuario> findByCuentaPrincipalIdOrId(Long principalId, Long id);
+
     boolean existsByEmailAndTenantId(String email, Long tenantId);
 }
