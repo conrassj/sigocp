@@ -7,7 +7,7 @@ const FOCUSABLE = "button,input,select,textarea,a[href]";
  * Ventana modal accesible: enfoca el primer control, mantiene el foco
  * dentro del diálogo, cierra con Escape y bloquea el scroll de la página.
  */
-export function Dialog({ title, onClose, children, wide = false }) {
+export function Dialog({ title, onClose, children, wide = false, className = "" }) {
   const ref = useRef(null);
   // Se guarda la última versión de onClose para que Escape respete el
   // estado actual (por ejemplo, no cerrar mientras se está guardando).
@@ -53,7 +53,7 @@ export function Dialog({ title, onClose, children, wide = false }) {
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={"modal " + (wide ? "wide" : "")}
+        className={"modal " + (wide ? "wide " : "") + className}
       >
         <header>
           <h2>{title}</h2>
