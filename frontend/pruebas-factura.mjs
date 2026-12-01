@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {parseInvoiceText} from './src/domain/invoice.js';
+const r=parseInvoiceText('Proveedor: Maxi Reichert\nConcepto: Compra de materiales\nFecha de emisión: 30/11/2026\nSubtotal: 100.000,00\nTotal a pagar: ARS $ 121.000,00');
+assert.equal(r.proveedor,'Maxi Reichert'); assert.equal(r.concepto,'Compra de materiales'); assert.equal(r.fechaComprobante,'2026-11-30'); assert.equal(r.monto,121000);
+assert.equal(parseInvoiceText('Subtotal: 500,00').monto,undefined);
+assert.equal(parseInvoiceText('Total: $ 1,234.56').monto,1234.56);
+assert.equal(parseInvoiceText('Total: $ 1.234').monto,1234);
+assert.equal(parseInvoiceText('Fecha: 31/02/2026').fechaComprobante,undefined);
+assert.equal(parseInvoiceText('Factura ilegible').proveedor,undefined);
+console.log('OK: proveedor, concepto, fecha, importes y ausencia de datos.');
