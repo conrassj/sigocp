@@ -40,7 +40,7 @@ public class SecurityConfig {
     private final UserDetailsService userDetailsService;
 
     private static final String[] PUBLIC_ENDPOINTS = {
-            "/", "/index.html", "/assets/**", "/fonts/**", "/favicon.ico",
+            "/", "/index.html", "/assets/**", "/fonts/**", "/favicon.ico", "/brand/**",
             "/api/auth/login", "/api/auth/refresh", "/api/public/**",
             "/api/tenants",
             "/swagger-ui/**",
