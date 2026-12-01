@@ -15,8 +15,11 @@ export function InvoiceUploadField({
   onMessage,
 }) {
   const [progress, setProgress] = useState("");
+  const [resultMessage, setResultMessage] = useState("");
 
   function selectFile(e) {
+    setResultMessage("");
+    onMessage("");
     const selected = e.target.files[0];
     if (selected && selected.size > MAX_PDF_BYTES) {
       onMessage("El PDF debe pesar menos de 10 MB.");
@@ -29,16 +32,17 @@ export function InvoiceUploadField({
 
   async function readWithOcr() {
     setProgress("Preparando lectura…");
+    setResultMessage("");
+    onMessage("");
     try {
       const result = await readInvoice(file, setProgress);
-      setValues((v) => ({
-        ...v,
-        ...(result.proveedor ? { proveedor: result.proveedor } : {}),
-        ...(Number.isFinite(result.monto) ? { monto: result.monto } : {}),
-      }));
-      onMessage(
-        "Lectura terminada. Revisá proveedor e importe antes de guardar; si no se detectaron, completalos manualmente.",
-      );
+      const labels = { proveedor: "proveedor", monto: "importe", concepto: "concepto", fechaComprobante: "fecha" };
+      const detected = Object.keys(labels).filter((key) => key === "monto" ? Number.isFinite(result[key]) : Boolean(result[key]));
+      setValues((v) => ({ ...v, ...Object.fromEntries(detected.map((key) => [key, result[key]])) }));
+      const missing = Object.keys(labels).filter((key) => !detected.includes(key));
+      setResultMessage(detected.length
+        ? `Se completó: ${detected.map((key) => labels[key]).join(", ")}. ${missing.length ? "No se detectó: " + missing.map((key) => labels[key]).join(", ") + ". " : ""}Revisá los datos y seleccioná la obra antes de guardar.`
+        : "No se reconocieron campos para completar. Ingresalos manualmente o probá un PDF más legible.");
     } catch (e) {
       onMessage("No se pudo leer automáticamente: " + e.message);
     } finally {
@@ -59,6 +63,7 @@ export function InvoiceUploadField({
           onChange={selectFile}
         />
       </label>
+      {resultMessage && <p className="muted full-field" role="status">{resultMessage}</p>}
       {file && (
         <div className="full-field">
           <button
