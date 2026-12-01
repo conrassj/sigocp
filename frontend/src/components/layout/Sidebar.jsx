@@ -1,3 +1,4 @@
+import { CompanySwitcher } from "../company/CompanySwitcher";
 import { useMemo } from "react";
 import {
   ArrowUpRight,
@@ -45,16 +46,7 @@ export function Sidebar() {
         <BrandMark subtitle="GESTIÓN DE OBRAS" />
       </a>
 
-      <div className="workspace">
-        <span className="workspace-icon">
-          {initials(company?.nombreEmpresa, "ME")}
-        </span>
-        <div>
-          <strong>{company?.nombreEmpresa || "Mi empresa"}</strong>
-          <small>Espacio de trabajo</small>
-        </div>
-        <ChevronDown size={14} />
-      </div>
+      <CompanySwitcher />
 
       <div className="nav-label">PRINCIPAL</div>
       <nav>
