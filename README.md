@@ -2,6 +2,10 @@
 
 Sistema de gestión de obras y costos para Práctica Profesionalizante 2. Frontend React, API Spring Boot y base H2 persistente para la presentación local.
 
+## Descargar listo para Windows
+
+Ir a [la última versión](https://github.com/conrassj/sigocp/releases/latest) y descargar **SIGOCP-Windows.zip**. Extraer todo en una carpeta nueva, abrir `INICIAR.cmd` y entrar a http://localhost:8080. Ver [instrucciones y cuentas](ENTREGA.md).
+
 ## Inicio desde la terminal de Visual Studio Code
 
 Requisitos: Node.js 22.13+ o 24, JDK 21 y Maven 3.9+. No hace falta MySQL para el perfil local.
@@ -10,7 +14,7 @@ Terminal 1, desde la carpeta del proyecto:
 
 ```powershell
 cd backend
-mvn spring-boot:run -Dspring-boot.run.profiles=local
+mvn spring-boot:run "-Dspring-boot.run.profiles=local"
 ```
 
 Terminal 2:
@@ -36,7 +40,7 @@ El repositorio GitHub contiene el código y las pruebas. No versiona dependencia
 
 ## Cuentas de demostración
 
-Empresa: **1**. Contraseña: **SigoCP2026!**.
+Contraseña: **SigoCP2026!**. El ingreso selecciona automáticamente la empresa inicial (ID 1); solo solicita correo y contraseña.
 
 | Cuenta | Perfil |
 |---|---|
@@ -108,3 +112,9 @@ java -jar target/sigocp-backend.jar --spring.profiles.active=local --server.port
 Desde la raíz, `node pruebas-api.mjs http://127.0.0.1:8081`. Reiniciar esa instancia antes de repetir: el script crea y modifica registros. Para exportaciones: `cd frontend` y `node pruebas-exportacion.mjs`.
 
 La revisión de requisitos y los límites de verificación están en `CUMPLIMIENTO.md`. Para una publicación en internet hay que configurar HTTPS, una clave JWT propia mediante `SIGOCP_JWT_SECRET`, credenciales reales, respaldos y una base de datos administrada. El modo portátil está destinado a la demostración local.
+
+## Varias constructoras por administrador
+
+En Configuración, Crear constructora abre un espacio vacío y vincula una cuenta administradora. El selector del menú permite cambiar entre las constructoras creadas por esa cuenta y volver a la original. Cada cambio emite una sesión para la empresa elegida y limpia los datos de pantalla; no otorga acceso a empresas ajenas. La cuenta vinculada conserva inicialmente el email, contraseña y configuración SMS del administrador creador.
+
+Prueba en una base descartable: `node pruebas-constructoras.mjs http://127.0.0.1:8082`.
