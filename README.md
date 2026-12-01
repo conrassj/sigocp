@@ -75,10 +75,17 @@ Las transacciones agrupan operaciones que deben guardarse juntas: por ejemplo, u
 
 Estructura:
 
-- `frontend/src/main.jsx`: navegación, pantallas, formularios y permisos visuales.
-- `frontend/src/api.js`: HTTP, sesión y renovación de tokens.
-- `frontend/src/exports.js`: generación Excel y PDF.
-- `frontend/src/enhancements.jsx`: QR y lectura OCR.
+- `frontend/src/main.jsx`: punto de entrada; monta la aplicación.
+- `frontend/src/App.jsx`: decide entre portal ciudadano, ingreso y espacio de trabajo.
+- `frontend/src/pages/`: una pantalla por archivo (dashboard, proyectos, gastos, materiales, partes, etapas, reportes, facturas, usuarios, configuración, ingreso y portal).
+- `frontend/src/components/`: piezas reutilizables: `ui/` (tablas, diálogos, indicadores), `layout/` (menú, barra superior, cabecera, filtros), `dialogs/` (formularios, confirmaciones y detalles).
+- `frontend/src/context/WorkspaceContext.jsx`: estado compartido del espacio de trabajo (datos, navegación, filtros, diálogos y avisos).
+- `frontend/src/hooks/`: carga y refresco de datos, filtros de listados y avisos.
+- `frontend/src/domain/`: reglas sin interfaz: permisos por rol, costos y desvíos, alertas, filtros y filas de exportación.
+- `frontend/src/config/`: definición de formularios y del menú.
+- `frontend/src/services/api.js`: HTTP, sesión y renovación de tokens.
+- `frontend/src/services/exports.js`: generación Excel y PDF.
+- `frontend/src/services/enhancements.jsx`: QR y lectura OCR.
 - `backend/src/main/java/com/sigocp/controller`: endpoints HTTP.
 - `backend/src/main/java/com/sigocp/service`: reglas de negocio y servicios externos.
 - `backend/src/main/java/com/sigocp/entity`, `repository`, `dto`, `mapper`: persistencia y contratos.

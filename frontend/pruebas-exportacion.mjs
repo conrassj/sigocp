@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import ExcelJS from 'exceljs';
-import {excel} from './src/exports.js';
+import {excel} from './src/services/exports.js';
 let blob,filename;globalThis.document={createElement:()=>({click(){filename=this.download}})};
 URL.createObjectURL=b=>{blob=b;return 'blob:test'};URL.revokeObjectURL=()=>{};
 await excel('stock-filtrado',[{Material:'Cemento',Disponible:12.5,Observacion:'=HYPERLINK("https://example.test")'},{Material:'Hierro',Disponible:-3,Observacion:'Faltante'}]);

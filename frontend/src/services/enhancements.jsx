@@ -1,4 +1,4 @@
-import {saveBlob} from "./exports";
+import { saveBlob } from "./exports";
 import React, { useState, useRef, useEffect } from "react";
 import QRCode from "qrcode";
 import jsQR from "jsqr";
@@ -101,8 +101,13 @@ export async function downloadQR(material, tenantId) {
     JSON.stringify({ sistema: "SIGOCP", tenantId, materialId: material.id }),
     { width: 480, margin: 3 },
   );
-  const bytes=Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0));
-  saveBlob(new Blob([bytes],{type:'image/png'}),'material-'+material.id+'-QR.png');
+  const bytes = Uint8Array.from(atob(url.split(",")[1]), (c) =>
+    c.charCodeAt(0),
+  );
+  saveBlob(
+    new Blob([bytes], { type: "image/png" }),
+    "material-" + material.id + "-QR.png",
+  );
 }
 export async function readInvoice(file, onProgress) {
   const pdfjs = await import("pdfjs-dist");
