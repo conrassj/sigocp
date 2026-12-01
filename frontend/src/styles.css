@@ -1243,6 +1243,77 @@ td .wrap {
 .modal.wide {
   width: 700px;
 }
+.modal.rejection-dialog {
+  width: 440px;
+  border-radius: 20px;
+}
+.modal.rejection-dialog > header {
+  justify-content: center;
+  position: relative;
+  padding: 25px 60px 20px;
+}
+.rejection-dialog > header h2 {
+  text-align: center;
+}
+.rejection-dialog > header .icon-button {
+  position: absolute;
+  right: 18px;
+  top: 20px;
+}
+.rejection-dialog .form-body {
+  padding: 18px 24px 20px;
+}
+.rejection-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 17px;
+  color: #d96b28;
+  background: #fff1e7;
+}
+.rejection-dialog .form-body > p {
+  text-align: center;
+  line-height: 1.7;
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+.rejection-reason {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #344054;
+}
+.rejection-required { color: #d96b28; }
+.rejection-reason textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 14px;
+  border-radius: 11px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 400;
+  background: #fcfdff;
+}
+.rejection-reason textarea::placeholder { color: #929baa; }
+.rejection-hint {
+  font-size: 11px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #7a8595;
+}
+.rejection-dialog .modal-footer {
+  justify-content: center;
+  padding: 15px 24px;
+}
+.rejection-dialog .modal-footer button { min-width: 140px; }
+@media (max-width: 480px) {
+  .rejection-dialog .form-body { padding: 22px 20px; }
+  .rejection-dialog .modal-footer button { min-width: 0; flex: 1; }
+}
 .modal > header {
   display: flex;
   justify-content: space-between;
@@ -2103,3 +2174,20 @@ td .wrap {
     margin-top: 20px;
   }
 }
+/* Identidad y selección de constructora */
+.brand-icon:has(.brand-logo) { background: #080f20; padding: 0; overflow: hidden; }
+.brand-logo { width: 100%; height: 100%; object-fit: contain; display: block; }
+.company-switcher { position: relative; }
+.company-switcher > .workspace { width: 100%; text-align: left; color: inherit; cursor: pointer; }
+.company-switcher > .workspace:disabled { opacity: 1; cursor: default; }
+.company-options { margin: -6px 0 16px; padding: 8px; border: 1px solid #344158; background: #172238; border-radius: 12px; }
+.company-options > p { margin: 6px 8px 10px; color: #a6b4c9; font-size: 11px; }
+.company-options > button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; background: transparent; color: #edf2fa; padding: 10px; border: 0; border-radius: 7px; font-size: 12px; }
+.company-options > button:hover, .company-options > button[aria-current=true] { background: #293750; }
+.company-options small { display: block; margin-top: 4px; color: #a6b4c9; font-size: 10px; }
+.company-options .company-close { justify-content: center; color: #adb9cd; }
+.new-company-panel { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 20px; margin: 26px 0; background: #f8fafc; border: 1px solid #e6eaf0; border-radius: 12px; }
+.new-company-panel h3 { margin: 0 0 6px; }
+.new-company-panel p { margin: 0; max-width: 420px; color: #7a8595; font-size: 13px; line-height: 1.6; }
+
+.login-icon:has(.brand-logo) { background: #080f20; overflow: hidden; padding: 0; }

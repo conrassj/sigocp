@@ -56,7 +56,7 @@ export default function App() {
   if (!user) return <LoginPage onLogin={login} onPortal={openPortal} />;
 
   return (
-    <WorkspaceProvider user={user} onLogout={logout} onOpenPortal={openPortal}>
+    <WorkspaceProvider key={`${user.tenantId}-${user.userId}`} onSessionChange={login} user={user} onLogout={logout} onOpenPortal={openPortal}>
       <Workspace />
     </WorkspaceProvider>
   );
