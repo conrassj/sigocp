@@ -1,0 +1,53 @@
+name: Entrega Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  paquete:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Compilar frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node pruebas-factura.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build
+      - name: Compilar y probar backend
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force backend/src/main/resources/static | Out-Null
+          Copy-Item frontend/dist/* backend/src/main/resources/static -Recurse -Force
+          mvn -B -f backend/pom.xml clean test package
+      - name: Preparar ZIP sin datos personales
+        shell: pwsh
+        run: |
+          git archive HEAD -o source.zip
+          Expand-Archive source.zip staging/SIGOCP
+          Copy-Item backend/target/sigocp-backend.jar staging/SIGOCP/backend/sigocp-backend.jar
+          Copy-Item $env:JAVA_HOME staging/SIGOCP/runtime -Recurse
+          Compress-Archive -Path staging/SIGOCP -DestinationPath SIGOCP-Windows.zip
+          $hash = (Get-FileHash SIGOCP-Windows.zip -Algorithm SHA256).Hash.ToLower()
+          "$hash  SIGOCP-Windows.zip" | Set-Content SHA256.txt
+      - name: Publicar descarga
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "entrega-$($env:GITHUB_SHA.Substring(0,7))"
+          gh release create $tag SIGOCP-Windows.zip SHA256.txt --target $env:GITHUB_SHA --title "SIGOCP listo para Windows" --notes-file ENTREGA.md --latest
