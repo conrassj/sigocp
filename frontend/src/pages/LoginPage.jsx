@@ -7,7 +7,6 @@ import {
   Eye,
   EyeOff,
   Globe,
-  HardHat,
   ShieldCheck,
 } from "lucide-react";
 import { BrandMark } from "../components/ui/BrandMark";
@@ -15,7 +14,7 @@ import { api } from "../services/api";
 
 /** Cuentas ficticias que crea el backend con el perfil local. */
 const DEMO_PASSWORD = "SigoCP2026!";
-const DEMO_TENANT = 1;
+const DEFAULT_TENANT_ID = 1;
 const DEMO_ACCOUNTS = [
   ["admin", "Administrador"],
   ["dueno", "Dueño de obra"],
@@ -69,7 +68,7 @@ function LoginStory() {
             <ShieldCheck size={17} /> Acceso por roles
           </span>
           <span>
-            <Building2 size={17} /> Gestión por empresa
+            <Building2 size={17} /> Gestión de obras
           </span>
         </div>
       </div>
@@ -79,7 +78,6 @@ function LoginStory() {
 }
 
 function LoginForm({ onLogin, onPortal }) {
-  const [tenantId, setTenantId] = useState(DEMO_TENANT);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -98,7 +96,7 @@ function LoginForm({ onLogin, onPortal }) {
         body: {
           email,
           password,
-          tenantId: Number(tenantId),
+          tenantId: DEFAULT_TENANT_ID,
           codigoSms: smsCode,
         },
       });
@@ -114,28 +112,17 @@ function LoginForm({ onLogin, onPortal }) {
   function fillDemoAccount(id) {
     setEmail(id + "@sigocp.demo");
     setPassword(DEMO_PASSWORD);
-    setTenantId(DEMO_TENANT);
   }
 
   return (
     <div className="login-card">
       <span className="login-icon">
-        <HardHat size={28} />
+        <img className="brand-logo" src="/brand/sigocp.png" alt="Logo SIGOCP" />
       </span>
       <h2>Bienvenido a tu obra.</h2>
       <p>Ingresá a tu espacio de trabajo.</p>
 
       <form onSubmit={submit}>
-        <label>
-          Empresa{" "}
-          <input
-            type="number"
-            min="1"
-            value={tenantId}
-            onChange={(e) => setTenantId(e.target.value)}
-            required
-          />
-        </label>
         <label>
           Correo electrónico
           <input
@@ -198,7 +185,7 @@ function LoginForm({ onLogin, onPortal }) {
           Cuentas para la presentación <ChevronDown size={15} />
         </summary>
         <p>
-          Empresa <b>{DEMO_TENANT}</b> · Contraseña <b>{DEMO_PASSWORD}</b>
+          Contraseña <b>{DEMO_PASSWORD}</b>
         </p>
         <div>
           {DEMO_ACCOUNTS.map(([id, label]) => (
