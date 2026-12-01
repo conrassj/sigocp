@@ -50,7 +50,7 @@ function buildLookups(data) {
  * filtros, diálogos y avisos. Los valores derivados (costos, alertas,
  * búsquedas por id) se recalculan solo cuando cambian los datos.
  */
-export function WorkspaceProvider({ user, onLogout, onOpenPortal, children }) {
+export function WorkspaceProvider({ user, onLogout, onOpenPortal, onSessionChange, children }) {
   const roles = useMemo(() => getRoleFlags(user.rol), [user.rol]);
 
   const [page, setPage] = useState("dashboard");
@@ -177,6 +177,7 @@ export function WorkspaceProvider({ user, onLogout, onOpenPortal, children }) {
     mobileMenu,
     setMobileMenu,
     logout: onLogout,
+    changeCompany: onSessionChange,
   };
 
   return (
