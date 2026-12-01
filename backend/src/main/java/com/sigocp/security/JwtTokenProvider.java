@@ -93,6 +93,18 @@ public class JwtTokenProvider {
         return parseClaims(token).get("role", String.class);
     }
 
+    /** Indica si el token tiene firma valida pero ya vencio (fin normal de una sesion). */
+    public boolean isExpired(String token) {
+        try {
+            Jwts.parser().verifyWith(signingKey()).build().parseSignedClaims(token);
+            return false;
+        } catch (ExpiredJwtException ex) {
+            return true;
+        } catch (RuntimeException ex) {
+            return false;
+        }
+    }
+
     public boolean validateToken(String token) {
         try {
             Jwts.parser().verifyWith(signingKey()).build().parseSignedClaims(token);

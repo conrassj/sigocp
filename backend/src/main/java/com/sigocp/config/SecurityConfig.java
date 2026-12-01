@@ -1,6 +1,11 @@
 package com.sigocp.config;
 
+import com.sigocp.enums.TipoEventoSeguridad;
 import com.sigocp.security.JwtAuthenticationFilter;
+import com.sigocp.security.JwtTokenProvider;
+import com.sigocp.service.LogSeguridadService;
+import jakarta.servlet.DispatcherType;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -38,6 +43,8 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final UserDetailsService userDetailsService;
+    private final JwtTokenProvider jwtTokenProvider;
+    private final LogSeguridadService logSeguridad;
 
     private static final String[] PUBLIC_ENDPOINTS = {
             "/", "/index.html", "/assets/**", "/fonts/**", "/favicon.ico", "/brand/**",
@@ -85,7 +92,17 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .exceptionHandling(e -> e.authenticationEntryPoint((req,res,ex)->res.sendError(401)).accessDeniedHandler((req,res,ex)->res.sendError(403)))
+                .exceptionHandling(e -> e
+                        .authenticationEntryPoint((req, res, ex) -> {
+                            registrarNoAutenticado(req);
+                            res.sendError(401);
+                        })
+                        .accessDeniedHandler((req, res, ex) -> {
+                            if (req.getDispatcherType() != DispatcherType.ERROR) {
+                                logSeguridad.registrar(TipoEventoSeguridad.ACCESO_DENEGADO, "Acceso rechazado por la configuracion de seguridad");
+                            }
+                            res.sendError(403);
+                        }))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/api/auth/register").denyAll()
                         .requestMatchers(PUBLIC_ENDPOINTS).permitAll()
@@ -96,5 +113,24 @@ public class SecurityConfig {
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
+    }
+
+    /**
+     * Registra un pedido sin sesion valida. Un token vencido no se registra:
+     * es el fin normal de una sesion y el frontend lo renueva solo.
+     */
+    private void registrarNoAutenticado(HttpServletRequest req) {
+        // sendError reenvia internamente a /error: ese reenvio no es un pedido nuevo.
+        if (req.getDispatcherType() == DispatcherType.ERROR) {
+            return;
+        }
+        String header = req.getHeader("Authorization");
+        if (header == null || !header.startsWith("Bearer ")) {
+            logSeguridad.registrar(TipoEventoSeguridad.NO_AUTENTICADO, "Pedido sin token de acceso");
+            return;
+        }
+        if (!jwtTokenProvider.isExpired(header.substring(7))) {
+            logSeguridad.registrar(TipoEventoSeguridad.NO_AUTENTICADO, "Token de acceso invalido o de un usuario inactivo");
+        }
     }
 }

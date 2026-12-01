@@ -13,7 +13,23 @@ export const LABELS = {
   CONFIRMADO: "Confirmado",
   RECHAZADO: "Rechazado",
   COMPLETADA: "Completada",
+  LOGIN_EXITOSO: "Ingreso correcto",
+  LOGIN_FALLIDO: "Ingreso fallido",
+  NO_AUTENTICADO: "Sin sesión válida",
+  ACCESO_DENEGADO: "Acceso denegado",
+  ERROR_PROCESO: "Error de proceso",
+  ERROR_INTERNO: "Error del servidor",
 };
+
+/** Tipos de evento del registro de seguridad. */
+export const SECURITY_EVENT_TYPES = [
+  "LOGIN_EXITOSO",
+  "LOGIN_FALLIDO",
+  "NO_AUTENTICADO",
+  "ACCESO_DENEGADO",
+  "ERROR_PROCESO",
+  "ERROR_INTERNO",
+];
 
 export const OBRA_STATES = ["INICIADA", "EN_CURSO", "PAUSADA", "FINALIZADA"];
 

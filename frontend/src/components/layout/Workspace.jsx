@@ -12,6 +12,7 @@ import { PartesPage } from "../../pages/PartesPage";
 import { PersonalPage } from "../../pages/PersonalPage";
 import { ProjectsPage } from "../../pages/ProjectsPage";
 import { ReportsPage } from "../../pages/ReportsPage";
+import { SecurityLogPage } from "../../pages/SecurityLogPage";
 import { UsersPage } from "../../pages/UsersPage";
 import { ModalHost } from "../dialogs/ModalHost";
 import { LoadingState } from "../ui/LoadingState";
@@ -35,6 +36,7 @@ const PAGES = {
   users: UsersPage,
   actividades: ActividadesPage,
   empresa: CompanyPage,
+  seguridad: SecurityLogPage,
 };
 
 /** Estructura del sistema para un usuario autenticado. */

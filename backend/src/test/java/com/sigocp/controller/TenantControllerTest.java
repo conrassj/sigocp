@@ -44,6 +44,10 @@ class TenantControllerTest {
     @MockBean
     private JwtAuthenticationFilter jwtAuthenticationFilter;
 
+    // Requerido por GlobalExceptionHandler y SecurityConfig.
+    @MockBean
+    private com.sigocp.service.LogSeguridadService logSeguridadService;
+
     @Test
     void crear_deberiaRetornar201_conElTenantCreado() throws Exception {
         TenantRequest request = new TenantRequest();

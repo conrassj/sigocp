@@ -282,6 +282,20 @@ small {
   border-color: #fce9b5;
   color: #c48b22;
 }
+.badge.login_exitoso {
+  background: #eafaf4;
+  border-color: #c8efdf;
+  color: #2a9a7c;
+}
+.badge.login_fallido,
+.badge.no_autenticado,
+.badge.acceso_denegado {
+  background: #fff7e6;
+  border-color: #fce9b5;
+  color: #c48b22;
+}
+.badge.error_proceso,
+.badge.error_interno,
 .badge.rechazado {
   color: #d45b5b;
   background: #fff0f0;

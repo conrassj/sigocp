@@ -215,3 +215,20 @@ CREATE TABLE IF NOT EXISTS refresh_tokens (
     CONSTRAINT fk_refresh_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id)
 );
 CREATE INDEX IF NOT EXISTS idx_refresh_usuario ON refresh_tokens (usuario_id);
+
+-- Registro de seguridad: ingresos, ingresos fallidos, accesos denegados y errores.
+-- tenant_id puede quedar vacio cuando el evento ocurre sin sesion (pedido sin token).
+CREATE TABLE IF NOT EXISTS log_seguridad (
+    id          BIGSERIAL PRIMARY KEY,
+    tenant_id   BIGINT,
+    fecha       TIMESTAMP       NOT NULL DEFAULT now(),
+    tipo        VARCHAR(30)     NOT NULL,
+    usuario_id  BIGINT,
+    email       VARCHAR(150),
+    ip          VARCHAR(64),
+    metodo      VARCHAR(10),
+    ruta        VARCHAR(300),
+    detalle     VARCHAR(1000)
+);
+CREATE INDEX IF NOT EXISTS idx_log_seguridad_tenant_fecha ON log_seguridad (tenant_id, fecha);
+CREATE INDEX IF NOT EXISTS idx_log_seguridad_fecha ON log_seguridad (fecha);

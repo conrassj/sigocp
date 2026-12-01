@@ -6,6 +6,7 @@ import {
   Layers,
   LayoutDashboard,
   Package,
+  ShieldAlert,
   ShieldCheck,
   Users,
   Wallet,
@@ -26,6 +27,7 @@ export const PAGE_TITLES = {
   empresa: "Configuración",
   actividades: "Catálogo de actividades",
   documentos: "Biblioteca de facturas",
+  seguridad: "Registro de seguridad",
 };
 
 /** Subtítulo de cada pantalla. */
@@ -43,6 +45,8 @@ export function pageDescription(page, { data, lowStockCount }) {
     reportes: "Información clara para tomar mejores decisiones.",
     users: "Cada persona con el acceso que necesita.",
     empresa: "Administrá la información de tu espacio de trabajo.",
+    seguridad:
+      "Ingresos, accesos denegados y errores, para saber qué pasó cuando algo falla.",
   };
   return descriptions[page];
 }
@@ -70,7 +74,12 @@ export function buildNavItems({ admin, worker }) {
           { page: "reportes", label: "Reportes", icon: FileText },
           { page: "documentos", label: "Facturas PDF", icon: FileText },
         ]),
-    ...(admin ? [{ page: "users", label: "Usuarios", icon: ShieldCheck }] : []),
+    ...(admin
+      ? [
+          { page: "users", label: "Usuarios", icon: ShieldCheck },
+          { page: "seguridad", label: "Seguridad", icon: ShieldAlert },
+        ]
+      : []),
   ];
 }
 
@@ -101,4 +110,4 @@ export function createButtonLabel(page) {
 }
 
 /** Pantallas sin exportación Excel en la cabecera. */
-export const PAGES_WITHOUT_EXPORT = ["empresa", "alertas"];
+export const PAGES_WITHOUT_EXPORT = ["empresa", "alertas", "seguridad"];

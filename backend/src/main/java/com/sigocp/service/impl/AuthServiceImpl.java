@@ -15,7 +15,9 @@ import com.sigocp.repository.RefreshTokenRepository;
 import com.sigocp.repository.TenantRepository;
 import com.sigocp.repository.UsuarioRepository;
 import com.sigocp.security.JwtTokenProvider;
+import com.sigocp.enums.TipoEventoSeguridad;
 import com.sigocp.service.AuthService;
+import com.sigocp.service.LogSeguridadService;
 import io.jsonwebtoken.Claims;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -34,6 +36,7 @@ public class AuthServiceImpl implements AuthService {
     private final RefreshTokenRepository refreshTokenRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider jwtTokenProvider;
+    private final LogSeguridadService logSeguridad;
 
     @Override
     @Transactional
@@ -62,21 +65,39 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public JwtResponse login(LoginRequest request) {
         Usuario usuario = usuarioRepository.findByEmailAndTenantId(request.getEmail(), request.getTenantId())
-                .orElseThrow(() -> new UnauthorizedException("Credenciales invalidas"));
+                .orElse(null);
+        if (usuario == null) {
+            loginFallido(request.getTenantId(), null, request.getEmail(), "Usuario inexistente en la empresa");
+            throw new UnauthorizedException("Credenciales invalidas");
+        }
 
         if (!Boolean.TRUE.equals(usuario.getActivo())) {
+            loginFallido(usuario.getTenantId(), usuario.getId(), usuario.getEmail(), "Usuario inactivo");
             throw new UnauthorizedException("El usuario se encuentra inactivo");
         }
 
         if (!passwordEncoder.matches(request.getPassword(), usuario.getPasswordHash())) {
+            loginFallido(usuario.getTenantId(), usuario.getId(), usuario.getEmail(), "Contrasena incorrecta");
             throw new UnauthorizedException("Credenciales invalidas");
         }
 
         if(Boolean.TRUE.equals(usuario.getDobleFactor())){
-            if(request.getCodigoSms()==null||request.getCodigoSms().isBlank()){sms.enviar(usuario);return JwtResponse.builder().requiereSms(true).build();}
-            sms.verificar(usuario,request.getCodigoSms());
+            try {
+                if(request.getCodigoSms()==null||request.getCodigoSms().isBlank()){sms.enviar(usuario);return JwtResponse.builder().requiereSms(true).build();}
+                sms.verificar(usuario,request.getCodigoSms());
+            } catch (RuntimeException ex) {
+                loginFallido(usuario.getTenantId(), usuario.getId(), usuario.getEmail(), "Doble factor: " + ex.getMessage());
+                throw ex;
+            }
         }
-        return generarTokens(usuario);
+        JwtResponse respuesta = generarTokens(usuario);
+        logSeguridad.registrar(TipoEventoSeguridad.LOGIN_EXITOSO, usuario.getTenantId(), usuario.getId(),
+                usuario.getEmail(), "Ingreso correcto con rol " + usuario.getRol().name());
+        return respuesta;
+    }
+
+    private void loginFallido(Long tenantId, Long usuarioId, String email, String motivo) {
+        logSeguridad.registrar(TipoEventoSeguridad.LOGIN_FALLIDO, tenantId, usuarioId, email, motivo);
     }
 
     @Override

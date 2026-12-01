@@ -40,6 +40,7 @@ public class DocumentoServiceImpl implements DocumentoService {
     private final com.sigocp.service.ObraAccess access;
     private final DocumentoRepository documentoRepository;
     private final GastoRepository gastoRepository;
+    private final com.sigocp.service.LogSeguridadService logSeguridad;
 
     @Override
     @Transactional
@@ -104,6 +105,8 @@ public class DocumentoServiceImpl implements DocumentoService {
             return destino.toString().replace("\\", "/");
         } catch (IOException ex) {
             log.error("Error al almacenar el documento", ex);
+            logSeguridad.registrar(com.sigocp.enums.TipoEventoSeguridad.ERROR_PROCESO,
+                    "No se pudo almacenar un documento: " + ex.getMessage());
             throw new BadRequestException("No fue posible almacenar el archivo");
         }
     }
