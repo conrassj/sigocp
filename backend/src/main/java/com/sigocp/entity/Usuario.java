@@ -32,6 +32,8 @@ public class Usuario extends BaseEntity {
 
     @Column(nullable = false, length = 150)
     private String email;
+    @JsonIgnore
+    private Long cuentaPrincipalId;
     private String telefono;
     private Boolean dobleFactor;
 
