@@ -110,7 +110,7 @@ public class AuthServiceImpl implements AuthService {
         return generarTokens(usuario);
     }
 
-    private JwtResponse generarTokens(Usuario usuario) {
+    public JwtResponse generarTokens(Usuario usuario) {
         String accessToken = jwtTokenProvider.generateAccessToken(
                 usuario.getId(), usuario.getTenantId(), usuario.getRol().name(), usuario.getEmail());
         String refreshTokenValue = jwtTokenProvider.generateRefreshToken(usuario.getId(), usuario.getTenantId());
